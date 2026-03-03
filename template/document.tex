@@ -1,0 +1,562 @@
+\documentclass[10pt, letterpaper, normalphoto]{article}
+\usepackage{ctex}
+% 包导入:
+\usepackage[
+ignoreheadfoot, % 设置页边距时不考虑页眉和页脚
+top=2 cm, % 正文与页面顶部边缘的间距
+bottom=2 cm, % 正文与页面底部边缘的间距
+left=2 cm, % 正文与页面左侧边缘的间距
+right=2 cm, % 正文与页面右侧边缘的间距
+footskip=1.0 cm, % 正文与页脚的间距
+% showframe % 用于调试
+]{geometry} % 用于调整页面布局
+\usepackage{titlesec} % 用于自定义章节标题样式
+\usepackage{tabularx} % 用于创建具有固定宽度列的表格
+\usepackage{array} % tabularx 依赖此包
+\usepackage[dvipsnames]{xcolor} % 用于文本颜色设置
+\definecolor{primaryColor}{RGB}{0, 0, 0} % 定义主要颜色
+\usepackage{enumitem} % 用于自定义列表样式
+\usepackage{fontawesome5} % 用于使用图标
+\usepackage{amsmath} % 用于数学公式
+\usepackage[
+pdftitle={Your Name 的简历},
+pdfauthor={Your Name},
+pdfcreator={使用 RenderCV 的 LaTeX},
+colorlinks=true,
+urlcolor=primaryColor
+]{hyperref} % 用于创建链接、设置元数据和书签
+\usepackage[pscoord]{eso-pic} % 用于在页面上添加浮动文本
+\usepackage{calc} % 用于计算长度
+\usepackage{bookmark} % 用于书签管理
+\usepackage{lastpage} % 用于获取总页数
+\usepackage{changepage} % 用于单栏条目（adjustwidth 环境）
+\usepackage{paracol} % 用于两栏和三栏条目
+\usepackage{ifthen} % 用于条件语句
+\usepackage{needspace} % 用于避免在章节标题后立即分页
+\usepackage{iftex} % 检查编译引擎是 pdflatex、xetex 还是 luatex
+
+% 确保生成的 PDF 是机器可读/可被 ATS 解析的:
+\ifPDFTeX
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\fi
+
+\usepackage{charter}
+
+% 一些设置:
+\raggedright
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % 去除 adjustwidth 环境前的空白
+\pagestyle{empty} % 无页眉和页脚
+\setcounter{secnumdepth}{0} % 不显示章节编号
+\setlength{\parindent}{0pt} % 无段落缩进
+\setlength{\topskip}{0pt} % 无顶部空白
+\setlength{\columnsep}{0.15cm} % 设置列间距
+\pagenumbering{gobble} % 不显示页码
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+	% 左侧空白:
+	-1pt
+}{
+	% 顶部空白:
+	0.3 cm
+}{
+	% 底部空白:
+	0.2 cm
+} % 章节标题间距设置
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$} % 自定义项目符号
+\newenvironment{highlights}{
+	\begin{itemize}[
+		topsep=0.10 cm,
+		parsep=0.10 cm,
+		partopsep=0pt,
+		itemsep=0pt,
+		leftmargin=0 cm + 10pt
+		]
+	}{
+	\end{itemize}
+} % 用于突出显示内容的新环境
+
+\newenvironment{highlightsforbulletentries}{
+	\begin{itemize}[
+		topsep=0.10 cm,
+		parsep=0.10 cm,
+		partopsep=0pt,
+		itemsep=0pt,
+		leftmargin=10pt
+		]
+	}{
+	\end{itemize}
+} % 用于带项目符号条目的突出显示内容的新环境
+
+\newenvironment{onecolentry}{
+	\begin{adjustwidth}{
+			0 cm + 0.00001 cm
+		}{
+			0 cm + 0.00001 cm
+		}
+	}{
+	\end{adjustwidth}
+} % 用于单栏条目的新环境
+
+\newenvironment{twocolentry}[2][]{
+	\onecolentry
+	\def\secondColumn{#2}
+	\setcolumnwidth{\fill, 4.5 cm}
+	\begin{paracol}{2}
+	}{
+		\switchcolumn \raggedleft \secondColumn
+	\end{paracol}
+	\endonecolentry
+} % 用于两栏条目的新环境
+
+\newenvironment{threecolentry}[3][]{
+	\onecolentry
+	\def\thirdColumn{#3}
+	\setcolumnwidth{, \fill, 4.5 cm}
+	\begin{paracol}{3}
+		{\raggedright #2} \switchcolumn
+	}{
+		\switchcolumn \raggedleft \thirdColumn
+	\end{paracol}
+	\endonecolentry
+} % 用于三栏条目的新环境
+
+\newenvironment{header}{
+	\setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+	\par\kern\topsep
+} % 用于页眉的新环境
+
+\newcommand{\placelastupdatedtext}{% \placetextbox{<水平位置>}{<垂直位置>}{<内容>}
+	\AddToShipoutPictureFG*{% 将 <内容> 添加到当前页面的前景
+		\put(
+		\LenToUnit{\paperwidth-2 cm-0 cm+0.05cm},
+		\LenToUnit{\paperheight-1.0 cm}
+		){\vtop{{\null}\makebox[0pt][c]{
+					\small\color{gray}\textit{最后更新于 2024 年 9 月}\hspace{\widthof{最后更新于 2024 年 9 月}}
+		}}}%
+	}%
+}%
+
+
+
+% 将原始的 href 命令保存到一个新命令中:
+\let\hrefWithoutArrow\href
+
+% 用于外部链接的新命令:
+% ----------------------------------
+
+% 编写于 20251102
+% 引入必要宏包
+\usepackage{graphicx}
+\usepackage[absolute,overlay]{textpos} % 用于绝对定位，overlay参数实现"分层"效果
+
+% 定义右对齐头像宏：\photoR{图片高度}{图片路径}
+% 头像固定在页面右上角区域，垂直方向与头部文字居中对齐，不受文本影响
+\newcommand{\photoR}[2]{%
+    % 先定义存储尺寸的变量（若未在导言区定义过）
+    \newlength{\photoOrigWidth}   % 原始宽度
+    \newlength{\photoOrigHeight}  % 原始高度
+    \newlength{\photoScaledWidth} % 缩放后的宽度
+    
+    % 获取原始尺寸（不缩放）
+    \settowidth{\photoOrigWidth}{\includegraphics{#2}}
+    \settoheight{\photoOrigHeight}{\includegraphics{#2}}
+    
+    % 计算缩放后的宽度（按指定高度等比例缩放）
+    \setlength{\photoScaledWidth}{\dimexpr #1 * \photoOrigWidth / \photoOrigHeight \relax}
+    
+    % 绝对定位：右边界距页面2cm，垂直居中（假设头部高度为3cm，可根据实际调整）
+    % 垂直位置 = 头部上边距 + (头部总高度 - 图片高度)/2
+    \begin{textblock*}{\photoScaledWidth}(%
+        \paperwidth - 2cm - \photoScaledWidth,  % 水平定位：右边界距页边2cm
+        1.3cm % 垂直居中（1.5cm为头部上边距示例，需根据实际调整）
+    )
+        \includegraphics[height=#1, keepaspectratio]{#2} % 按指定高度缩放，保持比例
+    \end{textblock*}%
+}
+
+% 保证英文字体加粗有效
+\usepackage[T1]{fontenc}
+
+\begin{document}
+	\newcommand{\AND}{\unskip
+		\cleaders\copy\ANDbox\hskip\wd\ANDbox
+		\ignorespaces
+	}
+	\newsavebox\ANDbox
+	\sbox\ANDbox{$|$}
+	
+	\photoR{3.5cm}{photo.jpg}
+	
+	\begin{header}
+		\fontsize{20 pt}{20 pt}\selectfont 东山小红
+		\vspace{5 pt}
+		
+		\normalsize
+		\mbox{山东，中国}%
+		\kern 5.0 pt%
+		\AND%
+		\kern 5.0 pt%
+		\mbox{\hrefWithoutArrow{Email:dongshanxiaohong@stu.xjtu.edu.cn}{dongshanxiaohong@stu.xjtu.edu.cn}}%
+		\kern 5.0 pt%
+		\AND%
+		\kern 5.0 pt%
+		\mbox{\hrefWithoutArrow{tel:+86-11451419198}{11451419198}}%
+		\\
+		\mbox{\hrefWithoutArrow{https://github.com/DBQDSS}{my GitHub account: DBQDSS}}%
+		\kern 5.0 pt%
+		\AND%
+		\kern 5.0 pt%
+		\mbox{\hrefWithoutArrow{https://blog.cyaml.top/}{my blog: 失去理想的獾}}%
+		\\
+		求职意向：恶魔猎人
+%		\kern 5.0 pt%
+%		\AND%
+%		\kern 5.0 pt%
+%		\mbox{\hrefWithoutArrow{https://linkedin.com/in/yourusername}{linkedin.com/in/yourusername}}%
+%		\kern 5.0 pt%
+%		\AND%
+%		\kern 5.0 pt%
+%		\mbox{\hrefWithoutArrow{https://github.com/yourusername}{github.com/yourusername}}%
+	\end{header}
+	
+	\vspace{5 pt - 0.3 cm}
+	
+%	\section{欢迎使用 RenderCV！}
+%	
+%	\begin{onecolentry}
+%		\href{https://rendercv.com}{RenderCV} 是一款基于 LaTeX 的简历版本控制和维护应用程序。它允许您从 YAML 文件创建高质量的简历 PDF 文件，支持 \textbf{Markdown 语法}，并且可以 \textbf{完全控制 LaTeX 代码}。
+%	\end{onecolentry}
+%	
+%	\vspace{0.2 cm}
+%	
+%	\begin{onecolentry}
+%		本模板内容灵感来源于 \href{https://github.com/dnl-blkv/mcdowell-cv}{Gayle McDowell}。
+%	\end{onecolentry}
+%	
+%	\section{快速指南}
+%	
+%	\begin{onecolentry}
+%		\begin{highlightsforbulletentries}
+%			
+%			\item 每个章节标题可自定义，每个章节包含一个条目列表。
+%			\item 有 7 种独特的条目类型：\textit{BulletEntry}（项目符号条目）、\textit{TextEntry}（文本条目）、\textit{EducationEntry}（教育经历条目）、\textit{ExperienceEntry}（工作经历条目）、\textit{NormalEntry}（普通条目）、\textit{PublicationEntry}（出版物条目）和 \textit{OneLineEntry}（单行条目）。
+%			\item 选择一个章节标题，挑选一种条目类型，然后开始撰写您的章节内容！
+%			\item 在 \href{https://docs.rendercv.com/user_guide/}{这里}，您可以找到 RenderCV 的综合用户指南。
+%			
+%		\end{highlightsforbulletentries}
+%	\end{onecolentry}
+\section{教育背景}
+
+\begin{twocolentry}{
+		2022 年 9 月 – 2026 年 6 月
+	}
+	\textbf{咒术中专}，强基计划数学类，本科\end{twocolentry}
+	
+	\begin{onecolentry}
+		\begin{highlights}
+			学业成绩：GPA：3.73/4.3，四年综合排名为 0/67，每学年均为专业前三，曾获\textbf{国家奖学金}、校级一等奖学金等 \\
+			主修课程：泛函分析，NLP，PDE
+		\end{highlights}
+	\end{onecolentry}
+	
+\vspace{0.10 cm}
+\begin{twocolentry}{
+		2026 年 9 月 – 2029 年 6 月
+	}
+	\textbf{咒术高专}，数学，硕士\end{twocolentry}
+	\begin{onecolentry}
+		\begin{highlights}
+			学业成绩：GPA：xx / 4.3；xxx\\
+			主修课程：非线性泛函分析，机器学习，SDE
+		\end{highlights}
+	\end{onecolentry}
+	
+%	\section{工作经历}
+%	
+%	\begin{twocolentry}{
+%			2005 年 6 月 – 2007 年 8 月
+%		}
+%		\textbf{软件工程师}，苹果公司 -- 加利福尼亚州库比蒂诺市\end{twocolentry}
+%	
+%	\vspace{0.10 cm}
+%	\begin{onecolentry}
+%		\begin{highlights}
+%			\item 通过实施预测算法，将用户好友列表的渲染时间缩短了 75\%。
+%			\item 通过创建一个工具从保存的聊天记录中提取元数据，并将元数据提供给系统范围的搜索数据库，实现了 iChat 与 Spotlight 搜索的集成。
+%			\item 重新设计了聊天文件格式，并实现了搜索的向后兼容性。
+%		\end{highlights}
+%	\end{onecolentry}
+%	
+%	\vspace{0.2 cm}
+%	
+%	\begin{twocolentry}{
+%			2003 年 6 月 – 2003 年 8 月
+%		}
+%		\textbf{软件工程师实习生}，微软公司 -- 华盛顿州雷德蒙德市\end{twocolentry}
+%	
+%	\vspace{0.10 cm}
+%	\begin{onecolentry}
+%		\begin{highlights}
+%			\item 为 VS 打开文件切换器（Ctrl - Tab）设计了用户界面，并将其扩展到工具窗口。
+%			\item 创建了一个服务，为 VS 和 VS 插件提供渐变效果，并通过缓存优化了其性能。
+%			\item 构建了一个应用程序，用于计算代码库中所有方法的相似度，将时间复杂度从 $\mathcal{O}(n^2)$ 降低到 $\mathcal{O}(n \log n)$。
+%			\item 创建了一个测试用例生成工具，可根据 XML 模式生成随机 XML 文档。
+%			\item 使用 SQL 和 Perl 脚本自动从遗留系统中提取和处理大型数据集。
+%		\end{highlights}
+%	\end{onecolentry}
+	
+\section{专业技能}
+	\begin{onecolentry}	
+		\textbf{编程语言:} Python，C，C++，Java
+	\end{onecolentry}
+	\vspace{0.10 cm}
+	\begin{onecolentry}
+		\textbf{技术工具:} .NET，Microsoft SQL Server，XCode，Interface Builder
+	\end{onecolentry}
+	\vspace{0.10 cm}
+	\begin{onecolentry}
+		\begin{highlights}
+			\item 精通 C/C++，C++封装继承多态，STL常用容器，C++11常用特性(智能指针等)；
+			\item 精通常见数据结构及算法，如链表、哈希表、二叉树、快速排序、归并排序等；
+			\item 掌握 HTTP、TCP/UDP 等常见协议，熟悉三次握手、四次挥手。
+		\end{highlights}
+	\end{onecolentry}
+	
+\section{出版物}
+	\begin{onecolentry}	
+		\textbf{Journal Articles}
+		\begin{highlights}
+			\item \mbox{Yuang Chen1}，\mbox{\textbf{\textit{Yuang Chen}}}，\mbox{Yuang Chen}. "Love is all I need", TPAMI 2026,  \href{https://doi.org/10.1109/TASC.2023.3340648}{10.1109/TASC.2023.3340648}
+		\end{highlights}
+	\end{onecolentry}
+	\vspace{0.2cm}
+	\begin{onecolentry}	
+		\textbf{Conference Proceedings}
+		\begin{highlights}
+			\item \mbox{Yuang Chen1}，\mbox{\textbf{\textit{Yuang Chen}}}，\mbox{Yuang Chen}. "Money is all I need", NIPS 2026,  \href{https://doi.org/10.1109/TASC.2023.3340648}{10.1109/TASC.2023.3340648}
+		\end{highlights}
+	\end{onecolentry}
+	\vspace{0.2cm}
+	\begin{onecolentry}
+		\textbf{Books and Chapters}
+		\begin{highlights}
+			\item \mbox{Yuang Chen1}，\mbox{\textbf{\textit{Yuang Chen}}}，\mbox{Yuang Chen}. "QiangJi \& ShuXue", Xi'an JiaoTong University Press,  \href{https://doi.org/10.1109/TASC.2023.3340648}{10.1109/TASC.2023.3340648}
+		\end{highlights}
+	\end{onecolentry}
+\section{项目经历}
+	
+	\begin{twocolentry}{
+			2024年7月-8月
+		}
+		\textbf{基于强化学习的轻量级通用人工智能 { } 独立开发} { } \href{https://github.com/sinaatalay/rendercv}{项目地址}  \end{twocolentry}
+	
+	\vspace{0.10 cm}
+	\begin{onecolentry}
+		\begin{highlights}
+			\item 项目描述：疯狂学习
+			\item 主要工作：
+			\begin{enumerate}
+				\item 负责讲解第四章的内容
+				\item 单层神经网络
+				\item MLP MLP
+			\end{enumerate}
+			\item 项目难点：
+			\begin{enumerate}
+				\item 没有卡！
+				\item 我需要千卡集群！
+			\end{enumerate}
+			\item 成果与收获：
+			\begin{enumerate}
+				\item 已严肃学习！
+				\item 豪德！
+			\end{enumerate}
+		\end{highlights}
+	\end{onecolentry}
+	
+	\vspace{0.2 cm}
+	
+	\begin{twocolentry}{
+				\href{https://github.com/DBQDSS/ben-ke-da-zuo-ye/tree/main/\%E5\%A4\%A7\%E4\%B8\%89\%E4\%B8\%8B-\%E6\%9C\%BA\%E5\%99\%A8\%E5\%AD\%A6\%E4\%B9\%A0}{项目的GitHub仓库}
+			}
+			\textbf{一些有关机器学习的小项目}\end{twocolentry}
+		
+		\vspace{0.10 cm}
+		\begin{onecolentry}
+			\begin{highlights}
+				\item 实现了一个基于EfficientNet-B0的海贼王主要角色识别模型，在测试集上的准确率达到95\%以上。
+				\item 利用 AlphaZero 架构训练了一个$8\times8$的黑白棋对弈模型，并构建GUI界面实现人机对弈。
+				\item 实现了一个基于 BERT-base-chinese 微调的中文上下文问答模型，能够完成简单的问答任务。
+			\end{highlights}
+		\end{onecolentry}
+	
+%	\begin{twocolentry}{
+%			%\href{https://github.com/sinaatalay/rendercv}{圣杯战争吧}
+%			2025年3月-至今
+%		}
+%		\textbf{正在自学的书}\end{twocolentry}
+%	
+%	\vspace{0.10 cm}
+%	\begin{onecolentry}
+%		\begin{highlights}
+%			\item Stephen P. Boyd, 凸优化
+%		\end{highlights}
+%	\end{onecolentry}
+	
+	
+%	\begin{twocolentry}{
+%			\href{https://github.com/sinaatalay/rendercv}{github.com/name/repo}
+%		}
+%		\textbf{同步桌面日历}\end{twocolentry}
+%	
+%	\vspace{0.10 cm}
+%	\begin{onecolentry}
+%		\begin{highlights}
+%			\item 开发了一个桌面日历，具有全局共享和同步功能，允许用户与其他用户安排会议。
+%			\item 使用工具：C\#，.NET，SQL，XML
+%		\end{highlights}
+%	\end{onecolentry}
+%	
+%	\vspace{0.2 cm}
+%	
+%	\begin{twocolentry}{
+%			2002 年
+%		}
+%		\textbf{自定义操作系统}\end{twocolentry}
+%	
+%	\vspace{0.10 cm}
+%	\begin{onecolentry}
+%		\begin{highlights}
+%			\item 构建了一个类似 UNIX 的操作系统，包含调度器、文件系统、文本编辑器和计算器。
+%			\item 使用工具：C
+%		\end{highlights}
+%	\end{onecolentry}
+
+\section{实习经历}
+	\begin{twocolentry}{
+			%\href{https://github.com/sinaatalay/rendercv}{圣杯战争吧}
+			2024年7月-8月
+		}
+		\textbf{壹号公司 { } 无敌岗位 { } 日常实习}\end{twocolentry}
+	
+	\vspace{0.10 cm}
+	\begin{onecolentry}
+		\begin{highlights}
+			\item 工作描述：主要负责门口站岗
+			\item 成果与收获：学习了前五章的内容，初步了解了KL散度、判别式模型、生成式模型等基本概念。
+		\end{highlights}
+	\end{onecolentry}
+	
+	\vspace{0.2 cm}
+	
+	\begin{twocolentry}{
+				\href{https://github.com/DBQDSS/ben-ke-da-zuo-ye/tree/main/\%E5\%A4\%A7\%E4\%B8\%89\%E4\%B8\%8B-\%E6\%9C\%BA\%E5\%99\%A8\%E5\%AD\%A6\%E4\%B9\%A0}{项目的GitHub仓库}
+			}
+			\textbf{贰号公司 { } 一般岗位 { } 暑期实习}\end{twocolentry}
+		
+		\vspace{0.10 cm}
+			\begin{onecolentry}
+				\begin{highlights}
+					\item 工作描述：主要负责呼吸空气
+					\item 成果与收获：学习了前五章的内容，初步了解了KL散度、判别式模型、生成式模型等基本概念。
+				\end{highlights}
+			\end{onecolentry}
+
+
+
+\section{获奖经历}
+	\begin{twocolentry}{
+			\emph{2024-2025学年}
+		}
+		\begin{highlights}
+			\item   校级一等奖学金，社会活动先进个人
+		\end{highlights}
+	\end{twocolentry}
+	
+	\begin{twocolentry}{
+			\emph{2023-2024学年}
+		}
+		\begin{highlights}
+			\item   \textbf{国家奖学金}，优秀学生干部
+		\end{highlights}
+	\end{twocolentry}
+		
+	\begin{twocolentry}{
+			\emph{2022-2023学年}
+		}
+		\begin{highlights}
+			\item   彭康奖学金，优秀学生
+		\end{highlights}
+	\end{twocolentry}
+	
+	\begin{twocolentry}{
+			\emph{2024年12月}
+		}
+		\begin{highlights}
+			\item   第十六届全国大学生数学竞赛（数学A类）（CMC）一等奖
+		\end{highlights}
+	\end{twocolentry}
+		
+	\begin{twocolentry}{
+			\emph{2023年12月}
+		}
+		\begin{highlights}
+			\item   第十五届全国大学生数学竞赛（数学A类）（CMC）二等奖
+		\end{highlights}
+	\end{twocolentry}
+	
+	\begin{twocolentry}{
+			\emph{2024年12月}
+		}
+		\begin{highlights}
+			\item   2024年全国大学生数学建模竞赛本科组陕西赛区（CUMCM）二等奖
+		\end{highlights}
+	\end{twocolentry}
+	
+	\begin{twocolentry}{
+			\emph{2023年12月}
+		}
+		\begin{highlights}
+			\item   2023年全国大学生数学建模竞赛本科组陕西赛区（CUMCM）一等奖
+		\end{highlights}
+	\end{twocolentry}
+	
+	\begin{twocolentry}{
+			\emph{2024年5月}
+		}
+		\begin{highlights}
+			\item  2024年美国大学生数学建模竞赛（MCM/ICM）二等奖
+		\end{highlights}
+	\end{twocolentry}
+	
+	\begin{twocolentry}{
+			\emph{2024年8月}
+		}
+		\begin{highlights}
+			\item   2024年西安交通大学数学建模竞赛校赛一等奖
+		\end{highlights}
+	\end{twocolentry}
+	
+	\begin{twocolentry}{
+			\emph{2023年8月}
+		}
+		\begin{highlights}
+			\item   2023年西安交通大学数学建模竞赛校赛二等奖
+		\end{highlights}
+	\end{twocolentry}
+	
+\section{技术栈}
+	\begin{onecolentry}
+		\begin{highlights}
+			\item 语言：C++，Java，Python
+			\item 技术：Microsoft SQL Server
+		\end{highlights}
+	\end{onecolentry}
+\end{document}
